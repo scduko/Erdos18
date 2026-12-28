@@ -1,0 +1,32 @@
+name = "erdos18"
+description = "Short sums of distinct divisors of factorials: a formal resolution of Erdős Problem 18"
+keywords = ["math", "number theory", "Erdős problems"]
+defaultTargets = ["Erdos18", "Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "064100a8918e62900d24066f9c66a6976d8366bb"
+
+[[lean_lib]]
+name = "Erdos18"
+globs = ["Erdos18", "Erdos18.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

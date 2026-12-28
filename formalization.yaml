@@ -1,0 +1,218 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Short sums of distinct divisors of factorials: h(n!) ≍ (log n)² and Erdős Problem 18"
+  description: >-
+    A positive integer N is practical if every integer from 1 to N is a sum of distinct
+    positive divisors of N. For practical N, let h(N) be the least h for which all these
+    sums can be formed with at most h summands each. This Lean 4 formalization proves
+    Theorem 1 of Scott Duke Kominers's Short Sums of Distinct Divisors of Factorials.
+    For every n ≥ 2 and every N with n# ∣ N ∣ n!, where n# is the product of the primes
+    up to n, N is practical and h(N) ≪ (log n)². The matching lower bound for factorials
+    gives h(n!) ≍ (log n)². The proof derives all three statements of Erdős Problem 18
+    using the definitions and statements in Google DeepMind's Formal Conjectures.
+    Earlier work had already established affirmative answers to all three questions.
+  authors:
+    - "Scott Duke Kominers"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Duke Kominers"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11A25", "11B13"]
+
+sources:
+  - title: "Short Sums of Distinct Divisors of Factorials"
+    authors:
+      - "Scott Duke Kominers"
+    id: "https://hexagonmath.org/2612.05754v1"
+    type: paper
+    location: "Theorem 1 and its proof"
+    relationship: formalizes
+    note: >-
+      Theorem 1 and the results it rests on. BLUEPRINT.md maps the proof modules
+      to the paper and explains where the arguments differ.
+    author_endorsement: participated
+  - title: "Erdős Problem #18"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    type: other
+    id: "https://www.erdosproblems.com/18"
+    relationship: background
+    note: >-
+      Part (a) asks about infinitely many practical numbers. Parts (b) and (c)
+      concern factorials. See the introduction of the paper and the references
+      in the pinned Formal Conjectures file for the original questions.
+  - title: "Sparse divisor sums"
+    authors: ["GPT-5.6 Sol Pro"]
+    contributors:
+      - name: "Liam Price"
+        role: "Prompted and posted the preprint"
+    type: preprint
+    id: "https://www.overleaf.com/read/gznxyqymngbm#683145"
+    relationship: background
+    note: "Earlier answer to part (a). See reference [11] in the paper."
+  - title: "Practical numbers and Egyptian fractions"
+    authors: ["Wouter van Doorn", "GPT-6 Astra Pro"]
+    type: preprint
+    id: "https://github.com/Woett/ChatGPT-s-note-on-Erdos18/blob/56b455ae6949b76f41292d35829034ebb8663241/Practical%20numbers%20and%20Egyptian%20fractions.pdf"
+    location: "Theorem 1.1"
+    relationship: background
+    note: "Gives an explicit constant for part (a). See reference [14] in the paper."
+  - title: "Sums of distinct divisors of factorials"
+    authors: ["S. D. Hughes"]
+    type: article
+    id: "https://math.colgate.edu/~integers/aa140/aa140.pdf"
+    location: "Remark 2"
+    relationship: background
+    note: "Counting lower bound for h(n!), also observed by Vinnor."
+  - title: "Harmonic dyadic shifts and short sums of factorial divisors"
+    authors:
+      - "W. Howe"
+      - "G. Huffman"
+      - "J. Kohlmeyer"
+      - "L. Kruer"
+    id: "https://hexagonmath.org/2611.00748v1"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    note: "Gave an earlier proof of part (c) with h(n!) ≪ (log n)⁹."
+  - title: "Short sums of factorial divisors and Erdős Problem 18(b)"
+    authors:
+      - "J. Kohlmeyer"
+      - "L. Kruer"
+    type: paper
+    id: "https://github.com/JENW1N/complete-math-solutions/blob/caa0b07847cc94a071215de82036be4b5805ee0c/papers/erdos18b-factorial-divisors.pdf"
+    relationship: background
+    note: "Earlier answer to part (b)."
+  - title: "An elementary carry-free proof of h(n!) = O((log n)³ log log n) for Erdős Problem #18"
+    authors:
+      - "Vinnor"
+    id: "https://hexagonmath.org/2611.01177v1"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: background
+    note: "Earlier upper bound for part (c) and the squarefree moduli used in Section 2."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/064100a8918e62900d24066f9c66a6976d8366bb/FormalConjectures/ErdosProblems/18.lean"
+    relationship: builds-on
+    note: >-
+      Formal Conjectures states Erdős Problem 18 with the definitions subsetSums,
+      Nat.IsPractical and Erdos18.practicalH and leaves the three questions unproved. The
+      Solution imports this file and proves its three statements, and uses its proofs that
+      question (3) implies questions (1) and (2). Challenge.lean restates the definitions and
+      statements, and Comparator checks that they agree with Formal Conjectures.
+
+  - id: "https://github.com/Ghuffy1/erdos18-harmonic-shifts/tree/4b2ed2d07693602fa3b87fb5aa72fe16933f98af"
+    relationship: independent
+    note: "Earlier proof of part (c) by Howe, Huffman, Kohlmeyer and Kruer."
+  - id: "https://github.com/vinnor/erdos-18/releases/tag/v1.0.0"
+    relationship: independent
+    note: "Vinnor's formalization of the carry-free proof for part (c)."
+
+status:
+  scope: >-
+    The five statements in comparator.json cover both assertions of Theorem 1 and all
+    three questions in Erdős Problem 18. The general upper bound holds for every n ≥ 2.
+    The two-sided estimate for n! holds for all sufficiently large n. The proof library
+    also contains the intermediate results used in Theorem 1. Challenge.lean contains
+    five statement placeholders and is separate from the proof library and Solution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Developed the Lean proofs of the three parts of Erdős Problem 18 and the
+        sharp factorial bound. Adapted the development to use the definitions
+        and statements in Formal Conjectures directly.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud container"
+      prompting_notes: >-
+        The author supplied the paper and requested the Formal Conjectures
+        statements, the sharp bound and subsequent reviews of the proofs.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Consolidated the proofs, extended the upper bound to every n ≥ 2,
+        simplified the last step of Theorem 1 and documented the results.
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Prepared the release documentation and verification script, applied
+        the project's Lean module conventions and reviewed the correspondence
+        with the paper. These changes preserved the mathematical proofs.
+  spend_usd: "not tracked"
+  notes: >-
+    The paper's author directed the formalization, reviewed the results and is
+    responsible for the submission. The agents used parallel subagents, Lake
+    builds and axiom checks and prepared the Comparator entry. AI reviewers
+    checked the Lean proofs against the paper several times, looking for
+    errors, unused code and simpler proofs.
+    The development commits credit the two Claude models. The author confirmed
+    that OpenAI Codex used Astra 6.3.
+
+fidelity:
+  divergences: >-
+    The first two statements in comparator.json give Theorem 1. In the second assertion the
+    estimate h(n!) ≍ (log n)² holds for all sufficiently large n, with c > 0 and some real C.
+    The first theorem also records that N is practical. The auxiliary lemmas
+    iterate_full and trim assume K ≥ 2 and B > 1, respectively. Every use satisfies
+    these assumptions. BLUEPRINT.md describes the differences from the paper,
+    including the two applications of the reduction step in the upper bound.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    AI reviewers examined the formalization against the paper.
+    scripts/check_erdos18.sh builds Erdos18, Challenge and Solution. It checks
+    the main statements and audits every declaration in Erdos18 and Solution.
+    The five placeholders in Challenge are excluded from the axiom audit.
+    scripts/verify_comparator.sh compares the five Challenge statements and their
+    definitions with Solution and requests kernel replay. No independent human
+    review of the Lean code has been recorded.
+
+alignment:
+  namespace: "ShortSums"
+  statements:
+    - source: "Theorem 1"
+      lean: "ShortSums.practicalH_of_primorial_dvd_all"
+      module: "Erdos18.FormalConjectures"
+      status: proved
+      note: "For n ≥ 2 and n# ∣ N ∣ n!, N is practical and h(N) ≤ C (log n)²."
+    - source: "Theorem 1, second assertion"
+      lean: "ShortSums.erdos_18_kominers"
+      module: "Erdos18.FormalConjectures"
+      status: proved
+      note: "c (log n)² ≤ h(n!) ≤ C (log n)² for all sufficiently large n."
+    - source: "Erdős Problem 18, question (3); Erdos18.erdos_18c in Formal Conjectures"
+      lean: "ShortSums.erdos_18c"
+      module: "Erdos18.FormalConjectures"
+      status: proved
+      note: "Proved with exponent 3."
+    - source: "Erdős Problem 18, question (2); Erdos18.erdos_18b in Formal Conjectures"
+      lean: "ShortSums.erdos_18b"
+      module: "Erdos18.FormalConjectures"
+      status: proved
+      note: "From question (3) by Erdos18.erdos_18b_of_erdos_18c."
+    - source: "Erdős Problem 18, question (1); Erdos18.erdos_18a in Formal Conjectures"
+      lean: "ShortSums.erdos_18a"
+      module: "Erdos18.FormalConjectures"
+      status: proved
+      note: "From question (3) by Erdos18.erdos_18a_of_erdos_18c, with m = n!."
+
+acknowledgements: >-
+  Mathlib, Formal Conjectures (Google DeepMind) and the Lean FRO's Comparator.

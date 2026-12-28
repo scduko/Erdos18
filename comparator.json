@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ShortSums.practicalH_of_primorial_dvd_all",
+    "ShortSums.erdos_18_kominers",
+    "ShortSums.erdos_18c",
+    "ShortSums.erdos_18b",
+    "ShortSums.erdos_18a"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

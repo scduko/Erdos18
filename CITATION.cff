@@ -1,0 +1,23 @@
+# Copyright 2026 Scott Duke Kominers. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+cff-version: 1.2.0
+message: >-
+  Please cite the paper below. If you use the Lean formalization,
+  please also cite this repository and the commit you used.
+type: software
+title: "Short Sums of Distinct Divisors of Factorials (Lean 4 formalization)"
+authors:
+  - family-names: Kominers
+    given-names: Scott Duke
+repository-code: "https://github.com/scduko/Erdos18"
+license: Apache-2.0
+preferred-citation:
+  type: generic
+  title: "Short Sums of Distinct Divisors of Factorials"
+  authors:
+    - family-names: Kominers
+      given-names: Scott Duke
+  year: 2026
+  notes: "Hexagon preprint 2612.05754v1"
+  url: "https://hexagonmath.org/2612.05754v1"
